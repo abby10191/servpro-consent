@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SERVPRO of West Pensacola – SMS Consent</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f4f4f4;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 24px 16px 48px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+      max-width: 480px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .header {
+      background: #cc0000;
+      padding: 24px 24px 20px;
+      text-align: center;
+    }
+
+    .header img {
+      height: 48px;
+      margin-bottom: 12px;
+    }
+
+    .header h1 {
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .header p {
+      color: rgba(255,255,255,0.85);
+      font-size: 0.85rem;
+      margin-top: 4px;
+    }
+
+    .body {
+      padding: 28px 24px 24px;
+    }
+
+    .intro {
+      font-size: 0.9rem;
+      color: #444;
+      line-height: 1.6;
+      margin-bottom: 24px;
+      background: #f9f9f9;
+      border-left: 3px solid #cc0000;
+      padding: 12px 14px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 5px;
+      margin-top: 16px;
+    }
+
+    label span.req { color: #cc0000; }
+
+    input[type="text"],
+    input[type="tel"] {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid #ddd;
+      border-radius: 6px;
+      font-size: 1rem;
+      color: #222;
+      transition: border-color 0.2s;
+      background: #fafafa;
+    }
+
+    input[type="text"]:focus,
+    input[type="tel"]:focus {
+      outline: none;
+      border-color: #cc0000;
+      background: #fff;
+    }
+
+    .consent-box {
+      margin-top: 20px;
+      background: #f9f9f9;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .consent-box .consent-text {
+      font-size: 0.82rem;
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .consent-box .consent-text strong {
+      color: #222;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      margin-top: 2px;
+      width: 18px;
+      height: 18px;
+      accent-color: #cc0000;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .checkbox-row label {
+      margin: 0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #222;
+      cursor: pointer;
+      line-height: 1.5;
+    }
+
+    .disclaimer {
+      font-size: 0.75rem;
+      color: #888;
+      margin-top: 14px;
+      line-height: 1.5;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      margin-top: 24px;
+      padding: 14px;
+      background: #cc0000;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      transition: background 0.2s;
+    }
+
+    .btn:hover { background: #aa0000; }
+    .btn:disabled { background: #ccc; cursor: not-allowed; }
+
+    .success {
+      display: none;
+      text-align: center;
+      padding: 32px 24px;
+    }
+
+    .success .check {
+      font-size: 3rem;
+      margin-bottom: 12px;
+    }
+
+    .success h2 {
+      color: #2a7a2a;
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+
+    .success p {
+      font-size: 0.9rem;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .error-msg {
+      display: none;
+      background: #fff3f3;
+      border: 1px solid #f5c0c0;
+      color: #c00;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      margin-top: 14px;
+    }
+
+    .footer {
+      margin-top: 20px;
+      font-size: 0.75rem;
+      color: #aaa;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="header">
+      <h1>SERVPRO<sup>®</sup> of West Pensacola</h1>
+      <p>Customer SMS Consent Form</p>
+    </div>
+
+    <div class="body" id="formArea">
+      <div class="intro">
+        Your plumber has referred you to <strong>SERVPRO of West Pensacola</strong> for restoration services.
+        Please fill out the form below so we can follow up with you directly.
+      </div>
+
+      <form id="consentForm" action="https://formspree.io/f/REPLACE_WITH_FORMSPREE_ID" method="POST">
+        <input type="hidden" name="_subject" value="New SMS Consent — SERVPRO West Pensacola" />
+        <input type="hidden" name="_captcha" value="false" />
+
+        <label for="fullName">Full Name <span class="req">*</span></label>
+        <input type="text" id="fullName" name="fullName" placeholder="Jane Smith" required autocomplete="name" />
+
+        <label for="phone">Cell Phone Number <span class="req">*</span></label>
+        <input type="tel" id="phone" name="phone" placeholder="(850) 555-1234" required autocomplete="tel" />
+
+        <label for="address">Service Address <span class="req">*</span></label>
+        <input type="text" id="address" name="address" placeholder="123 Main St, Pensacola FL" required autocomplete="street-address" />
+
+        <label for="referredBy">Referring Plumber / Company</label>
+        <input type="text" id="referredBy" name="referredBy" placeholder="ABC Plumbing" autocomplete="off" />
+
+        <div class="consent-box">
+          <div class="consent-text">
+            By checking the box below, you expressly consent to receive text messages (SMS) from
+            <strong>SERVPRO of West Pensacola</strong> at the cell phone number provided above
+            regarding your restoration service inquiry. Messages may include scheduling, service
+            updates, and follow-up information. Message and data rates may apply.
+            You may opt out at any time by replying <strong>STOP</strong> to any message.
+            For help, reply <strong>HELP</strong> or call us at <strong>(850) 469-1160</strong>.
+          </div>
+          <div class="checkbox-row">
+            <input type="checkbox" id="consentCheck" name="consent" value="yes" required />
+            <label for="consentCheck">
+              Yes, I agree to receive SMS messages from SERVPRO of West Pensacola.
+            </label>
+          </div>
+          <div class="disclaimer">
+            Msg frequency varies. Msg &amp; Data rates may apply. Reply STOP to cancel, HELP for info.
+            Your number will not be shared with third parties. This consent is voluntary and
+            not a condition of any purchase or service.
+          </div>
+        </div>
+
+        <div class="error-msg" id="errorMsg">Something went wrong. Please try again or call us at (850) 469-1160.</div>
+
+        <button type="submit" class="btn" id="submitBtn">✅ I Consent — Submit</button>
+      </form>
+
+      <div class="footer">
+        SERVPRO of West Pensacola &bull; (850) 469-1160 &bull; Franchise #10191
+      </div>
+    </div>
+
+    <div class="success" id="successArea">
+      <div class="check">✅</div>
+      <h2>Thank you!</h2>
+      <p>
+        Your consent has been recorded. A team member from
+        <strong>SERVPRO of West Pensacola</strong> will be reaching out to you shortly
+        at the number you provided.<br /><br />
+        Questions? Call us at <strong>(850) 469-1160</strong>.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('consentForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const errorMsg = document.getElementById('errorMsg');
+    const formArea = document.getElementById('formArea');
+    const successArea = document.getElementById('successArea');
+
+    // Format phone as user types
+    document.getElementById('phone').addEventListener('input', function (e) {
+      let val = e.target.value.replace(/\D/g, '').substring(0, 10);
+      if (val.length >= 7) {
+        val = '(' + val.substring(0,3) + ') ' + val.substring(3,6) + '-' + val.substring(6);
+      } else if (val.length >= 4) {
+        val = '(' + val.substring(0,3) + ') ' + val.substring(3);
+      } else if (val.length > 0) {
+        val = '(' + val;
+      }
+      e.target.value = val;
+    });
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting…';
+      errorMsg.style.display = 'none';
+
+      const data = new FormData(form);
+
+      try {
+        const resp = await fetch(form.action, {
+          method: 'POST',
+          body: data,
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (resp.ok) {
+          formArea.style.display = 'none';
+          successArea.style.display = 'block';
+        } else {
+          throw new Error('Server error');
+        }
+      } catch (err) {
+        errorMsg.style.display = 'block';
+        submitBtn.disabled = false;
+        submitBtn.textContent = '✅ I Consent — Submit';
+      }
+    });
+  </script>
+
+</body>
+</html>
