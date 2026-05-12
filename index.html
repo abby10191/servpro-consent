@@ -307,22 +307,40 @@
       submitBtn.textContent = 'Submitting…';
       errorMsg.style.display = 'none';
 
-      const data = new FormData(form);
+      // Collect form values as plain object (sends as JSON to avoid CORS preflight issues)
+      const payload = {
+        fullName: document.getElementById('fullName').value,
+        phone: document.getElementById('phone').value,
+        address: document.getElementById('address').value,
+        referredBy: document.getElementById('referredBy').value,
+        consent: document.getElementById('consentCheck').checked ? 'yes' : 'no',
+        _subject: 'New SMS Consent — SERVPRO West Pensacola'
+      };
 
       try {
         const resp = await fetch(form.action, {
           method: 'POST',
-          body: data,
-          headers: { 'Accept': 'application/json' }
+          body: JSON.stringify(payload),
+          headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json'
+          }
         });
 
-        if (resp.ok) {
+        const json = await resp.json().catch(() => ({}));
+
+        if (resp.ok && json.ok) {
           formArea.style.display = 'none';
           successArea.style.display = 'block';
         } else {
-          throw new Error('Server error');
+          const msg = (json.errors || []).map(e => e.message).join(' ') || 'Something went wrong.';
+          errorMsg.textContent = msg + ' Please try again or call us at (850) 469-1160.';
+          errorMsg.style.display = 'block';
+          submitBtn.disabled = false;
+          submitBtn.textContent = '✅ I Consent — Submit';
         }
       } catch (err) {
+        errorMsg.textContent = 'Something went wrong. Please try again or call us at (850) 469-1160.';
         errorMsg.style.display = 'block';
         submitBtn.disabled = false;
         submitBtn.textContent = '✅ I Consent — Submit';
